@@ -12,7 +12,7 @@ services:
     pid: host
     ipc: host
     privileged: true
-    restart: "no"
+    restart: unless-stopped
     environment:
       ACCEPT_EULA: "Y"  
       OMNI_KIT_ALLOW_ROOT: "1"
@@ -37,4 +37,4 @@ services:
       - ~/docker/isaac-sim/omniverse:/root/.nvidia-omniverse/omniverse:rw
       - ~/docker/isaac-sim/config-ov:/root/.config/ov:rw
       - ./scripts/cube_stack/kinova_cube_stack:/root/kinova_cube_stack:rw
-      - ./robot_usd_files/isaaclab_assets/:/root/isaaclab_assets:rw
+      - ./robot_usd_files/:/root/isaaclab_assets:rw

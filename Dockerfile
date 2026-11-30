@@ -71,7 +71,7 @@ RUN touch /bin/nvidia-smi && \
     touch /bin/nvidia-cuda-mps-server && \
     touch /etc/localtime && \
     mkdir -p /var/run/nvidia-persistenced && \
-    touch /var/run/nvidia-persistenced/socket
+    touch /var/run/nvidia-persistenced/socket   
 
 # Installing Isaac Lab dependencies
 # Use pip caching to avoid reinstalling large packages
@@ -114,11 +114,6 @@ RUN --mount=type=cache,target=/var/cache/apt \
     rm -rf /var/lib/apt/lists/* && \
     # Add sourcing of setup.bash to .bashrc
     echo "source /opt/ros/humble/setup.bash" >> ${HOME}/.bashrc
-
-# COPY docker/.ros/ ${DOCKER_USER_HOME}/.ros/
-# Copy entrypoint scripts and make them executable
-COPY entrypoint_scripts/ /entrypoint_scripts/
-RUN chmod +x /entrypoint_scripts/*.sh
 
 COPY overlay_ws/ /overlay_ws/
 WORKDIR /overlay_ws/
