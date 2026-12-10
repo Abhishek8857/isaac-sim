@@ -3,7 +3,6 @@ ARG ISAACSIM_VERSION=6.2.0
 
 FROM ${ISAACSIM_BASE_IMAGE}:${ISAACSIM_VERSION}
 
-# ARGs declared before FROM are not visible after it, so redeclare here
 ARG ROS_DISTRO=jazzy
 
 ENV DEBIAN_FRONTEND=noninteractive \
@@ -25,7 +24,7 @@ RUN --mount=type=cache,target=/var/cache/apt \
       software-properties-common && \
     rm -rf /var/lib/apt/lists/*
 
-# --- ROS 2 (codename is taken from the base image, not hardcoded) ---
+# --- ROS 2 ---
 RUN --mount=type=cache,target=/var/cache/apt \
     add-apt-repository universe && \
     curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key \
@@ -43,15 +42,6 @@ RUN --mount=type=cache,target=/var/cache/apt \
     rm -rf /var/lib/apt/lists/* && \
     echo "source /opt/ros/${ROS_DISTRO}/setup.bash" >> /root/.bashrc
 
-# --- overlay workspace ---
-COPY overlay_ws/ /overlay_ws/
-WORKDIR /overlay_ws
-RUN source /opt/ros/${ROS_DISTRO}/setup.bash && \
-    colcon build --symlink-install \
-      --cmake-clean-cache \
-      --event-handlers desktop_notification- status- \
-      --cmake-args -DCMAKE_BUILD_TYPE=Release && \
-    echo "source /overlay_ws/install/setup.bash" >> /root/.bashrc
 
 WORKDIR /isaac-sim
 CMD ["/bin/bash"]
