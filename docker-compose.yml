@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: rl-robotics:latest
+    image: isaac-sim:latest
     container_name: isaac-sim
     stdin_open: true
     tty: true
@@ -36,5 +36,3 @@ services:
       - ~/docker/isaac-sim/documents:/root/Documents:rw
       - ~/docker/isaac-sim/omniverse:/root/.nvidia-omniverse/omniverse:rw
       - ~/docker/isaac-sim/config-ov:/root/.config/ov:rw
-      - ./scripts/cube_stack/kinova_cube_stack:/root/kinova_cube_stack:rw
-      - ./robot_usd_files/:/root/isaaclab_assets:rw
